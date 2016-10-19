@@ -61,6 +61,23 @@ This way all the text is handled within one single Label view to helo maintain a
 
 The type `Parse.TYPE_CUSTOM` instead isn't expected to return anything, rather it should manage itself, adding a view to the main container view.
 
+The handler function is passed two arguments.
+
+* The first argument is an object representation of the tag corresponding to that proxy. The object is structured as follows.
+```javascript
+var e = {
+	name: "span",
+	attributes: {
+		attribute: "value"
+	},
+	start: 0,
+	end: 6,
+	text: "",
+	content: ""
+};
+```
+As you might imagine, the *name* of the object is the name of the tag, then the *attributes* property has an object of all the attributes of the tag simply as *attribute => value*. The *start* and *end* properties are used internally, they don't say much except the length of the tag. The *text* property contains the string that starts with the opening tag and ends at the next child tag. The *content* instead contains all the text and the tags children as string thus the sub xml. *You don't have to parse the `content` property yourself as it is handled automatically*
+* The second argument has a refference to the main container view.
 
 ##### Set a container (Optional)
 
