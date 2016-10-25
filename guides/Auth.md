@@ -1,6 +1,6 @@
 # Auth
 
-## Authentication with a REST web server provided by local drivers
+### Authentication with a web server using Backbone User model, supporting cookie-based and OAuth 2 via social logins.
 
 Local drivers available are:
 
