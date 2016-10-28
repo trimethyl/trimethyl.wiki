@@ -4,9 +4,9 @@
 
 With this module you can handle the notifications system both on iOS and Android.
 
-The Android module (written by us) is [Caffeina GCM](https://github.com/CaffeinaLab/GCM), and handles all `Ti.Network` features with the same syntax.
+The Android module (written by us) is [Ti.Goosh](https://github.com/caffeinalab/ti.goosh), and handles all `Ti.Network` features with the same syntax.
 
-### Subscription and receiving notifications
+### Receiving notifications
 
 First of all, you have to set a driver in your `config.json` under `T`.
 
@@ -14,15 +14,30 @@ In `alloy.js` file just write:
 
 ```javascript
 var Notifications = require('T/notifications');
-Notifications.onReceived = function() {
 
+// Your implementation when a notification is received
+Notifications.onReceived = function(e) {
+	if (e.data.alert) {
+		alert(e.data.alert);
+	}
 };
 ```
 
-When you are ready to subscribe the user (this method will prompt an alert), call:
+Or, to handle in your controller, you can always access to global event (be sure to remove it on controller close).
+
+```js
+Notifications.on('received', function(e) {
+	// ...
+});
+```
+
+
+### Activate notifications
+
+When you are ready to subscribe the user (this method will prompt an alert on iOS), call:
 
 ```javascript
-Notifications.subscribe();
+Notifications.subscribe(/* channel */);
 ```
 
 This will register the device to the APN/GCM servers, will cache the token for future activations in the same session and will send that token (plus other informations about the app/platform) to the specified driver.
@@ -38,25 +53,20 @@ Notifications.addInteractiveNotification("ARTICLE", [
 	{
 		id: "ARTICLE_READ",
 		title: "Read",
-		openApplication: true
+		openApplication: true,
+		callback: function() {
+			Alloy.createController("article", { id: e.data.id_article })
+		}
 	},
 	{
 		id: "ARTICLE_OFFLINE",
-		title: "Mark to read offline"
+		title: "Mark to read offline",
+		callback: function() {
+			Alloy.createModel("article", { id: e.data.id_article }).download();
+		}
+		}
 	}
-], function(e) {
-	switch (e.identifier) {
-		
-		case "ARTICLE_READ":
-		Alloy.createController("article", { id: e.data.id_article })
-		break;
-		
-		case "ARTICLE_OFFLINE":
-		Alloy.createModel("article", { id: e.data.id_article }).download();
-		break;
-		
-	}
-});
+]);
 ```
 
 Now, from your server, just send a payload containing almost:
@@ -66,6 +76,5 @@ Now, from your server, just send a payload containing almost:
 	"category": "ARTICLE",
 	"id_article": 2
 	// ...
-
 }
 ```
