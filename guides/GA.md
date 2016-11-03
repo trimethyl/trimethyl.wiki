@@ -2,7 +2,7 @@
 
 ## Google Analytics proxy.
 
-### [Module documentation](http://trimethyl.github.io/trimethyl/module-ga.html)
+## [Module documentation](http://trimethyl.github.io/trimethyl/module-ga.html)
 
 To use it, you must set the *Google Analytics UA* in the *tiapp.xml*:
 
