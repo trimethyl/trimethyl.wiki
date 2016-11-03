@@ -1,12 +1,12 @@
 # Cache
 
-## Cache interface with different strategies
+### Cache interface with different strategies - [Documentation](http://trimethyl.github.io/trimethyl/module-cache.html)
 
-To change the default strategy, set it in your `config.json` as described in the [configuration section](https://github.com/CaffeinaLab/Trimethyl#configuration).
+To change the default strategy, set it in your `config.json` as described in the [configuration section](https://github.com/CaffeinaLab/Trimethyl#configuration), using the `T.cache.driver` key.
 
 Available strategies are:
 
-* **database**: implemented with a SQLite database.
+* **database**: implemented using a SQLite database.
 
 Each strategy implements a standard interface with 4 defaults methods:
 
