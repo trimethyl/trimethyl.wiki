@@ -2,4 +2,14 @@
 
 ## Google Analytics proxy.
 
-Set the UA as described in the [configuration section](https://github.com/CaffeinaLab/Trimethyl#configuration) using the key `ua`.
+### [Module documentation](http://trimethyl.github.io/trimethyl/module-ga.html)
+
+To use it, you must set the *Google Analytics UA* in the *tiapp.xml*:
+
+```xml
+<property type="string" name="ga.ua">UA-XXXXXXXXX></property>
+```
+
+
+
+
