@@ -28,7 +28,7 @@ Javascript file included in the specific controller.
 ##### `/app/assets/web/styles/foo.css` (opt.)
 CSS file included in the specific controller.
 
-When you have replicated this structure, you can just call:
+Once you have replicated this structure, you can just call:
 
 ```javascript
 WebAlloy.createView({
