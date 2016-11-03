@@ -1,6 +1,6 @@
 # WebAlloy
 
-## µ-web-framework to write Alloy apps using only web technologies (HTML/CSS/JS) but interfacing in real time with native features. Could you re-create a mini PhoneGap framework in Titanium; the answer is yes.
+## µ-web-framework to write Alloy apps using only web technologies (HTML/CSS/JS) but interfacing in real time with native features. Could you re-create a mini PhoneGap framework in Titanium; the answer is yes - [Documentation](http://trimethyl.github.io/trimethyl/module-weballoy.html)
 
 The unique method `WebAlloy.createView` create a WebView with static html inside.
 
