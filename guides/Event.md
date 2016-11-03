@@ -1,6 +1,6 @@
 # Event
 
-### Event manager based on [Backbone.Events](http://backbonejs.org/#Events).
+### Event manager based on [Backbone.Events](http://backbonejs.org/#Events) - [Documentation](http://trimethyl.github.io/trimethyl/module-event.html)
 
 All events generated from Trimethyl use `Event` instead of `Ti.App.fireEvent/addEventListener`.
 
