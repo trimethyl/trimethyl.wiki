@@ -1,6 +1,6 @@
 # Flow
 
-### Manages the app windows flow.
+### Manages the app windows flow using a global navigator and exposing informations about opened controller and windows. It also tracks the screen view and timing automatically - [Documentation](http://trimethyl.github.io/trimethyl/module-flow.html)
 
 Flow uses a concept of navigation though the windows. Once defined a base navigator, it automatically tracks all opened/closed windows (tracking them through *Trimethyl.GA* module).
 
