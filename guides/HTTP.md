@@ -1,14 +1,12 @@
 # HTTP
 
-### Make HTTP requests is a simple way.
+### HTTP requests in a clear interface with automatic internal cache control, automatic body encoding based on content and middleware filters - [Documentation](http://trimethyl.github.io/trimethyl/module-http.html)
 
-HTTP is a proxy for `Ti.Network.HTTPClient`, with automatic encoding, response caching, queue.
-
-#### Automatic encoding
+## Automatic encoding
 
 When performing a request, if the response header contain a `Content-Type: application/json`, the output will be decoded automatically to a Javascript Object.
 
-#### Events
+## Events
 
 All requests (unless specifying manually the flag `silent: true`) raise two events:
 
@@ -17,7 +15,7 @@ All requests (unless specifying manually the flag `silent: true`) raise two even
 
 With these events, you can manage (for example) a global Loader for all network requests.
 
-For example, using the ours awesome loader widget **Ti.Loader**, just put in the `alloy.js` file:
+Using the ours awesome loader widget **Ti.Loader**, just put in the `alloy.js` file:
 
 ```javascript
 var HTTP = T('http');
@@ -34,11 +32,11 @@ Event.on('http.end', function(){
 });
 ```
 
-*The method `HTTP.isQueueEmpty()` return a boolean that indicates if the network queue of requests is empty.*
+The method `HTTP.isQueueEmpty()` return a boolean that indicates if the network queue of requests is empty.
 
-#### Cache
+## Cache
 
-If not explicited declared, all requests are cached in the SQLite database *app*, in the `http` table.
+If not explicited declared false, all requests are cached in the SQLite database *app*, in the `http` table.
 
 You can not cache a request by passing the `cache: false` option, if you want to refresh a request, pass the `refresh: true` option.
 
@@ -47,11 +45,8 @@ The expiration time of cache depends from (in order of override):
 * The global HTTP config parameter `defaultCacheTTL`, expressed in seconds.
 * The HTTP response header `Expires: X`, with `X` as a valid Javascript date.
 * The HTTP response header `X-Cache-Ttl: X`, with `X` as number of seconds
- 
 
-### Examples
-
-#### Make a simple GET Request
+## Example: Make a simple GET Request
 
 Say hello to Mark!
 
@@ -74,7 +69,7 @@ HTTP.get('http://graph.facebook.com/4').success(function(j) {
 });
 ```
 
-#### Go POST (with callbacks instead of promises)
+## Example: Make POST (with callbacks instead of promises)
 
 ```javascript
 HTTP.send({
@@ -93,7 +88,7 @@ HTTP.send({
 });
 ```
 
-#### Generic requests with custom headers
+## Example: Generic requests with custom headers
 
 You can obviously pass custom headers for each request.
 
@@ -117,7 +112,7 @@ Alternatively, if a custom header must be globally for each request, use the `ad
 HTTP.addHeader('X-Auth-Token', 'f3f1f0');
 ```
 
-#### Download a file
+## Download a file
 
 Use the `HTTP.download` method to download a file instead processing response.
 
@@ -128,7 +123,7 @@ function(err) { Ti.API.error(err); },
 function(e) { console.log("Download state: " + e.progress); });
 ```
 
-#### Aliases
+## Aliases
 
 There are some aliases to get your life easier.
 
