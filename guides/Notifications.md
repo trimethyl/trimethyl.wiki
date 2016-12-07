@@ -4,7 +4,7 @@
 
 With this module you can handle the notifications system both on iOS and Android.
 
-The Android module (written by us) is [Caffeina GCM](https://github.com/CaffeinaLab/GCM), and handles all `Ti.Network` features with the same syntax.
+The Android module (written by us) is [ti.goosh](https://github.com/caffeinalab/ti.goosh), and handles all `Ti.Network` features with the same syntax.
 
 ### Subscription and receiving notifications
 
