@@ -1,6 +1,6 @@
 # Geo
 
-### Geographic API proxy and Map additional features like clustering.
+### Geographic API proxy and Map additional features like clustering - [Documentation](http://trimethyl.github.io/trimethyl/module-geo.html)
 
 ## Get current position
 
@@ -28,16 +28,20 @@ The Object returned from the **success** callback is a [LocationCoordinates type
 
 ## Clustering
 
-When there are so many markers, you must cluster them.
+When there are so many markers, you should cluster them.
 
 The method is `markerCluster(markers, event)`.
 
-The `event` is retrieved from `TiMap.regionchanged` event, the markers could an instance of `Backbone.Collection` or an Object id-indexed.
+The `event` is retrieved from `TiMap.regionchanged` event, the markers could be an instance of `Backbone.Collection` or an Object id-indexed.
 
 Each single marker of the collection must be in this format:
 
 ```js
-{ lat: {Number}, lng: {Number}, id: {Number, Unique} }
+{ 
+   lat: {Number}, 
+   lng: {Number}, 
+   id: {Number, Unique}
+}
 ```
 
 The returned value is an Array: if the marker is a cluster, an object like is passed:
@@ -52,7 +56,7 @@ The returned value is an Array: if the marker is a cluster, an object like is pa
 
 Otherwise, the ID of the marker in your marker collections is returned.
 
-This is a sample code to clarify:
+This is a sample code to clarify his:
 
 ```js
 var TiMap = require('ti.map');
@@ -92,7 +96,7 @@ WhateverCollection.fetch({
 });
 ```
 
-You can configure the clustering with **config.json** configuration, with these properties:
+You can configure the clustering with **config.json** configuration (`T.geo`), with these properties:
 
 * `clusterPixelRadius`: The clustering radius expressed in *px*
 * `clusterRemoveOutofBB`: Remove markers that are out of the bounding box to optimize memory

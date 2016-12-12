@@ -1,8 +1,8 @@
 # SQLite
 
-### JavaScript SQLite abstraction layer.
+### JavaScript SQLite abstraction layer - [Documentation](http://trimethyl.github.io/trimethyl/module-sqlite.html)
 
-`Ti.Database` is awesome, but sometimes you just want the values.
+`Ti.Database` is awesome, but sometimes you just want the values from a select.
 
 ##### Instantiate
 

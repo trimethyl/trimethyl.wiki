@@ -1,3 +1,0 @@
-# App
-
-Application manager.

@@ -1,12 +1,12 @@
 # WebAlloy
 
-### µ-web-framework to write Alloy apps in HTML/CSS/JS.
+## µ-web-framework to write Alloy apps using only web technologies (HTML/CSS/JS) but interfacing in real time with native features. Could you re-create a mini PhoneGap framework in Titanium; the answer is yes - [Documentation](http://trimethyl.github.io/trimethyl/module-weballoy.html)
 
 The unique method `WebAlloy.createView` create a WebView with static html inside.
 
 To work with WebAlloy, you have to replicate the exact structure of an Alloy MVC pattern (*views/controllers/styles*) in the `/app/assets/web` directory.
 
-## Globals files
+## Global files
 
 ##### `/app/assets/web/app.css`
 Global CSS included in each view.
@@ -28,7 +28,7 @@ Javascript file included in the specific controller.
 ##### `/app/assets/web/styles/foo.css` (opt.)
 CSS file included in the specific controller.
 
-When you have replicated this structure, you can just call:
+Once you have replicated this structure, you can just call:
 
 ```javascript
 WebAlloy.createView({
@@ -43,7 +43,7 @@ WebAlloy.createView({
 
 #### `name`
 
-**Required** option is to specificy the files to load.
+**Required** option is to specify the files to load.
 
 #### `webdata`
 
