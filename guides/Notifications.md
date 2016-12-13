@@ -4,11 +4,7 @@
 
 With this module you can handle the notifications system both on iOS and Android.
 
-<<<<<<< HEAD
 The Android module (written by us) is [Ti.Goosh](https://github.com/caffeinalab/ti.goosh), and handles all `Ti.Network` features with the same syntax.
-=======
-The Android module (written by us) is [ti.goosh](https://github.com/caffeinalab/ti.goosh), and handles all `Ti.Network` features with the same syntax.
->>>>>>> 46e1eda3d5c853c096d722a52e451cc7fec00264
 
 ### Receiving notifications
 
