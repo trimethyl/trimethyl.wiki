@@ -1,6 +1,6 @@
 # Payments
 
-### Payments aids in the management of in-app payments, acting as a proxy for the modules exposing a single API for both Android and iOS - [Documentation](http://trimethyl.github.io/trimethyl/module-http.html). 
+### Payments aids in the management of in-app payments, acting as a proxy for the modules exposing a single API for both Android and iOS
 
 > All methods return Promises.
 
